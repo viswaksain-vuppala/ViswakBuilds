@@ -1,0 +1,269 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Design tokens (RGB triplets so Tailwind alpha modifiers work) ─────── */
+:root {
+  --bg: 10 10 15;        /* #0a0a0f */
+  --accent: 181 255 77;  /* #b5ff4d */
+  --ink: 240 237 230;    /* #f0ede6 */
+  --muted: 138 138 154;  /* #8a8a9a — 5.6:1 on #0a0a0f, passes WCAG AA body */
+  --surface: 18 18 26;   /* #12121a */
+  --edge: 42 42 58;      /* #2a2a3a */
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: rgb(var(--bg));
+  color: rgb(var(--ink));
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--accent));
+  color: rgb(var(--bg));
+}
+
+/* Keyboard users get a real focus state — the custom cursor does nothing for them. */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* Thin dark scrollbar */
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: rgb(var(--bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--edge)); border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--accent) / 0.5); }
+
+/* ── Global effect layers ──────────────────────────────────────────────── */
+
+/* 1. Noise grain — SVG turbulence, whole page, 5% */
+.noise {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* 4. CRT scanlines — 1px horizontal lines, 2% */
+.scanlines {
+  position: fixed;
+  inset: 0;
+  z-index: 61;
+  pointer-events: none;
+  opacity: 0.02;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgb(var(--ink)) 0px,
+    rgb(var(--ink)) 1px,
+    transparent 1px,
+    transparent 3px
+  );
+  animation: scanline-flicker 9s steps(1) infinite;
+}
+@keyframes scanline-flicker {
+  0%, 92%, 100% { opacity: 0.02; }
+  93% { opacity: 0.035; }
+  94% { opacity: 0.015; }
+  96% { opacity: 0.03; }
+}
+
+/* 2. Gradient mesh — slow radial drift, lime + purple, background layer */
+.mesh {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+.mesh::before,
+.mesh::after {
+  content: '';
+  position: absolute;
+  width: 62vw;
+  height: 62vw;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+}
+.mesh::before {
+  background: radial-gradient(circle, rgb(var(--accent)) 0%, transparent 62%);
+  opacity: 0.13;
+  top: -22vw;
+  right: -16vw;
+  animation: mesh-drift-a 34s ease-in-out infinite alternate;
+}
+.mesh::after {
+  background: radial-gradient(circle, #7c5cff 0%, transparent 62%);
+  opacity: 0.12;
+  bottom: -26vw;
+  left: -16vw;
+  animation: mesh-drift-b 42s ease-in-out infinite alternate;
+}
+@keyframes mesh-drift-a {
+  to { transform: translate(-12vw, 14vh) scale(1.15); }
+}
+@keyframes mesh-drift-b {
+  to { transform: translate(14vw, -12vh) scale(1.1); }
+}
+
+/* ── Custom cursor (activated by JS only on hover+fine devices) ────────── */
+.has-custom-cursor,
+.has-custom-cursor * {
+  cursor: none !important;
+}
+.cursor-layer {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  pointer-events: none;
+  will-change: transform;
+}
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  margin: -4px 0 0 -4px;
+  border-radius: 9999px;
+  background: rgb(var(--accent));
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.cursor-dot.is-hidden {
+  opacity: 0;
+  transform: scale(0.4);
+}
+.cursor-ring {
+  width: 32px;
+  height: 32px;
+  margin: -16px 0 0 -16px;
+  border-radius: 9999px;
+  border: 1px solid rgb(var(--accent) / 0.8);
+  background: transparent;
+  transition:
+    width 0.25s ease, height 0.25s ease, margin 0.25s ease,
+    background-color 0.25s ease, border-radius 0.25s ease,
+    border-color 0.25s ease, opacity 0.2s ease;
+}
+.cursor-ring.mode-button {
+  width: 48px;
+  height: 48px;
+  margin: -24px 0 0 -24px;
+  background: rgb(var(--accent) / 0.22);
+  border-color: rgb(var(--accent));
+}
+.cursor-ring.mode-text {
+  width: 2px;
+  height: 40px;
+  margin: -20px 0 0 -1px;
+  border-radius: 2px;
+  background: rgb(var(--accent));
+  border-color: transparent;
+}
+.cursor-off {
+  opacity: 0;
+}
+
+/* ── Component effects ─────────────────────────────────────────────────── */
+
+/* Notched photo / frame clip */
+.clip-notch {
+  clip-path: polygon(0 0, 95% 0, 100% 5%, 100% 100%, 5% 100%, 0 95%);
+}
+
+/* Blinking terminal caret (logo + typewriter) */
+.caret-blink {
+  animation: caret-blink 1.1s steps(1) infinite;
+}
+@keyframes caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+/* Lime shimmer border (projects, hover-triggered) — border-only via mask */
+.shimmer-border {
+  position: absolute;
+  inset: 0;
+  border-radius: 0.75rem;
+  padding: 1px;
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgb(var(--accent) / 0.55) 47%,
+    rgb(var(--accent)) 50%,
+    rgb(var(--accent) / 0.55) 53%,
+    transparent 75%
+  );
+  background-size: 250% 100%;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  animation: shimmer-slide 2.2s linear infinite;
+  pointer-events: none;
+}
+.group:hover .shimmer-border,
+.group:focus-within .shimmer-border {
+  opacity: 1;
+}
+@keyframes shimmer-slide {
+  from { background-position: 250% 0; }
+  to { background-position: -250% 0; }
+}
+
+/* Holographic shimmer (certifications) — rotating conic gradient layer */
+.holo {
+  position: absolute;
+  inset: -45%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0deg,
+    rgb(var(--accent) / 0.5) 70deg,
+    rgba(139, 92, 246, 0.5) 140deg,
+    rgba(56, 189, 248, 0.5) 205deg,
+    transparent 285deg
+  );
+  filter: blur(26px);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+  animation: spin-slow 7s linear infinite;
+  pointer-events: none;
+}
+.group:hover .holo,
+.group:focus-within .holo {
+  opacity: 0.18;
+}
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+
+/* Faint blueprint grid used inside project preview cards */
+.grid-lines {
+  background-image:
+    linear-gradient(rgb(var(--edge) / 0.55) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--edge) / 0.55) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* ── Reduced motion: pause/simplify decorative animation ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .mesh::before,
+  .mesh::after,
+  .scanlines,
+  .shimmer-border,
+  .holo,
+  .caret-blink {
+    animation: none !important;
+  }
+}
