@@ -1,75 +1,26 @@
-// ─────────────────────────────────────────────────────────────
-// lib/data.ts — single source of truth for every word on the site.
-// All copy, stats, dates and links are real facts about Viswak.
-// Do not round numbers or invent achievements when editing.
-// ─────────────────────────────────────────────────────────────
-
-export type NavLink = { label: string; href: string; id: string };
-export type SkillGroup = {
-  icon: string;
-  title: string;
-  tags: string[];
-};
-export type Project = {
-  number: string;
-  name: string;
-  subtitle: string;
-  year: string;
-  tags: string[];
-  description: string;
-  bullets: string[];
-  demoUrl: string;
-  demoHost: string;
-  githubUrl?: string;
-  tint: 'lime' | 'violet' | 'blue';
-};
-export type Certification = {
-  issuer: string;
-  year: string;
-  badge: 'lime' | 'blue' | 'purple';
-  title: string;
-  meta: string;
-  description: string;
-};
-export type TimelineEntry = {
-  title: string;
-  period: string;
-  detail?: string;
-  coursework?: string;
-  current?: boolean;
-};
-export type ContactTile = {
-  label: string;
-  value: string;
-  hoverText: string;
-  href: string;
-  icon: 'email' | 'linkedin' | 'github';
-};
-
 export const site = {
   brand: 'viswakbuilds',
-  title: 'Viswak Sain Vuppala | viswakbuilds',
+  name: 'Viswak Sain Vuppala',
+  title: 'Viswak Sain Vuppala — Full-Stack Developer & Generative AI Student',
   description:
-    'First-year CS(GenAI) student shipping full-stack AI products. Building at the intersection of generative AI and web development.',
-  keywords: ['Viswak', 'viswakbuilds', 'Generative AI', 'Full Stack', 'React', 'Claude Code'],
-  // Confirmed from the "Portfolio" link embedded in his resume PDF.
-  url: 'https://viswakbuilds.niat.tech',
+    'Explore the web applications and AI tools I build as a computer science student in Hyderabad, from inventory planning to personal finance.',
+  url: 'https://viswak-builds.vercel.app',
 };
 
-export const navLinks: NavLink[] = [
-  { label: 'Skills', href: '#skills', id: 'skills' },
-  { label: 'Projects', href: '#projects', id: 'projects' },
-  { label: 'Certifications', href: '#certifications', id: 'certifications' },
-  { label: 'Contact', href: '#contact', id: 'contact' },
+export const navLinks = [
+  { label: 'Projects', id: 'projects' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Certifications', id: 'certifications' },
+  { label: 'Education', id: 'education' },
+  { label: 'Contact', id: 'contact' },
 ];
 
 export const hero = {
-  label: 'GENERATIVE AI • FULL STACK',
+  label: 'Generative AI • Full Stack',
   nameLines: ['VISWAK', 'SAIN', 'VUPPALA'],
-  subtext:
-    'Building intelligent products at the intersection of AI engineering and full-stack development.',
-  photoAlt:
-    'Portrait of Viswak Sain Vuppala standing with arms crossed, wearing a checked shirt.',
+  subtext: 'I build full-stack applications and AI-powered tools that solve everyday problems.',
+  status: 'Open to internships',
+  photoAlt: 'Viswak Sain Vuppala in a checked shirt with his arms crossed',
   primaryCta: { label: 'View Projects', href: '#projects' },
   ghostCta: { label: 'Download Resume', href: '/resume.pdf' },
 };
@@ -84,137 +35,124 @@ export const socials = {
 };
 
 export const skills = {
-  label: 'TECHNICAL ARSENAL',
-  heading: 'Built for the AI era.',
+  label: 'Toolkit',
+  heading: 'Technical skills.',
   groups: [
+    { icon: 'code', title: 'Languages', tags: ['Python', 'JavaScript', 'TypeScript', 'SQL'] },
     {
-      icon: '💻',
-      title: 'Languages',
-      tags: ['Python', 'JavaScript', 'SQL'],
-    },
-    {
-      icon: '🧱',
+      icon: 'browser',
       title: 'Frontend',
-      tags: ['HTML', 'CSS', 'React JS', 'Responsive Web Apps', 'Authentication', 'State Management'],
+      tags: ['React', 'Next.js', 'HTML', 'CSS', 'Tailwind CSS', 'Three.js'],
     },
     {
-      icon: '🤖',
-      title: 'AI Tools',
-      tags: ['Claude Code', 'GitHub Copilot', 'Higgsfield AI', 'Prompt Engineering'],
+      icon: 'database',
+      title: 'Backend & data',
+      tags: ['Node.js', 'Express', 'Database management', 'Local storage'],
     },
     {
-      icon: '📐',
-      title: 'Core Concepts',
-      tags: ['DSA', 'OOP', 'DBMS', 'Problem Solving'],
+      icon: 'ai',
+      title: 'AI & developer tools',
+      tags: ['Claude Code', 'GitHub Copilot', 'Prompt engineering', 'Higgsfield AI', 'VS Code'],
     },
     {
-      icon: '🛠️',
-      title: 'Dev Tools',
-      tags: ['Git', 'GitHub', 'VS Code', 'Netlify'],
+      icon: 'layers',
+      title: 'CS fundamentals',
+      tags: ['Data structures', 'Algorithms', 'OOP', 'Problem solving'],
     },
-  ] as SkillGroup[],
+    {
+      icon: 'git',
+      title: 'Version control & deployment',
+      tags: ['Git', 'GitHub', 'Netlify', 'Vercel'],
+    },
+  ] as const,
 };
 
 export const projectsSection = {
-  label: 'SELECTED WORK',
-  heading: "Products I've shipped.",
+  label: 'Selected work',
+  heading: 'Projects.',
 };
 
-export const projects: Project[] = [
+export const projects = [
   {
-    number: '01',
     name: 'Munafa',
-    subtitle: 'AI-Powered Inventory & Procurement Copilot',
+    subtitle: 'Inventory & procurement copilot',
     year: '2026',
-    tags: ['REACT', 'SUPABASE', 'CLAUDE AI', 'VERCEL'],
+    tags: ['JavaScript', 'Claude API', 'Vercel'],
     description:
-      'An inventory intelligence platform for small perishable-goods retailers — recommending what to reorder and when to mark stock down before it spoils, using demand forecasting and expiry-aware optimization. Claude AI turns the analytical output into plain-language procurement plans for non-technical shop owners. Built in 24 hours at the TakeOver\u201926 hackathon.',
-    bullets: [
-      'Reorder + expiry-aware markdown recommendations from real inventory logic',
-      'Claude AI generates natural-language procurement explanations',
-      'Multilingual, responsive dashboard — built in 24 hours at TakeOver\u201926',
-    ],
-    demoUrl: 'https://munafa-omega.vercel.app/?_vercel_share=7jkJXriHS38Q36kq4Qd7Ij3326pXfklp',
-    demoHost: 'munafa-omega.vercel.app',
-    githubUrl: 'https://github.com/ryoichiix/munafa',
-    tint: 'lime',
+      'Small grocers need to know when to restock and when to cut prices. I built Munafa at TakeOver ’26 to turn sales patterns and expiry dates into daily ordering decisions.',
+    detail:
+      'A local demand model computes quantities and discounts. Claude explains the recommendations in four languages, with offline tips if the connection drops.',
+    demoUrl: 'https://munafa-omega.vercel.app/',
+    githubUrl: socials.github.url + '/munafa',
+    image: '/projects/munafa.webp',
+    alt: 'Munafa inventory dashboard showing expiry timelines, a milk discount and a butter reorder',
   },
   {
-    number: '02',
     name: 'Spice & Ember',
-    subtitle: 'Smart Restaurant Ordering Platform',
+    subtitle: 'Restaurant ordering',
     year: '2025',
-    tags: ['REACT', 'CSS', 'NETLIFY', 'CLAUDE CODE'],
+    tags: ['React', 'CSS', 'Netlify'],
     description:
-      'A digital ordering platform covering 30+ menu items across 5 categories, eliminating manual order-taking for a simulated hospitality business. Built in a 2-week sprint using Claude Code for accelerated development and AI-generated branding assets.',
-    bullets: [
-      '30+ menu items across 5 categories',
-      'Built in 2-week cycle with Claude Code',
-      'Live on Netlify, fully mobile-responsive',
-    ],
+      'I built a mobile-friendly ordering flow for a simulated restaurant so diners can browse and order without waiting for a server.',
+    detail:
+      'The responsive menu organizes more than 30 items across five categories. I used Claude Code during the two-week build.',
     demoUrl: 'https://beamish-cocada-84459d.netlify.app/',
-    demoHost: 'beamish-cocada-84459d.netlify.app',
-    tint: 'blue',
   },
   {
-    number: '03',
-    name: 'Spendwise',
-    subtitle: 'Personal Expense Intelligence Platform',
+    name: 'SpendWise',
+    subtitle: 'Personal expense tracker',
     year: '2025',
-    tags: ['REACT', 'CHART.JS', 'STATE MANAGEMENT', 'NETLIFY'],
+    tags: ['React', 'Vite', 'Context API', 'Netlify'],
     description:
-      'A personal finance tracker with 8+ expense categories, interactive Chart.js dashboards, and analytics-driven insights. Features secure authentication, persistent state, and real-time balance tracking.',
-    bullets: [
-      '8+ expense categories with visual breakdowns',
-      'Secure auth + persistent data management',
-      'Interactive spending trend charts',
-    ],
+      'I built SpendWise to see where everyday spending changes. The summary compares monthly totals and breaks down expenses by category.',
+    detail:
+      'Demo sign-in uses React Context. Expenses stay in this browser’s local storage, separate for each demo user.',
     demoUrl: 'https://shimmering-halva-9a0b7f.netlify.app/',
-    demoHost: 'shimmering-halva-9a0b7f.netlify.app',
-    tint: 'violet',
+    githubUrl: socials.github.url + '/Spendwise',
+    image: '/projects/spendwise.webp',
+    alt: 'SpendWise summary comparing two months of demo expenses by category',
   },
 ];
 
 export const certificationsSection = {
-  label: 'CREDENTIALS',
-  heading: 'Trained by the best.',
+  label: 'Certifications & workshops',
+  heading: 'Courses & workshops.',
 };
 
-export const certifications: Certification[] = [
+export const certifications = [
   {
     issuer: 'Anthropic',
     year: '2026',
-    badge: 'lime',
-    title: 'AI Fluency + Claude 101 + Claude Code in Action',
-    meta: '3 Courses Completed',
-    description:
-      'AI foundations, Claude API, prompt engineering, agentic coding with Claude Code.',
+    icon: 'anthropic',
+    title: 'AI Fluency, Claude 101 & Claude Code in Action',
+    meta: '3 courses completed',
+    description: 'AI foundations, the Claude API, prompt engineering and agentic coding.',
   },
   {
     issuer: 'Microsoft',
     year: '2026',
-    badge: 'blue',
+    icon: 'microsoft',
     title: 'GitHub Copilot Dev Days',
-    meta: 'Hyderabad · Workshop',
-    description: 'AI-assisted coding with GitHub Copilot and VS Code integrations.',
+    meta: 'Workshop · Hyderabad',
+    description: 'AI-assisted development with GitHub Copilot and VS Code integrations.',
   },
   {
     issuer: 'BITS Pilani, Hyderabad',
     year: '2026',
-    badge: 'purple',
-    title: 'AI & Machine Learning Workshop',
-    meta: '2-Day Intensive',
+    icon: 'university',
+    title: 'AI & Machine Learning',
+    meta: '2-day workshop',
     description:
-      'ML fundamentals, practical AI concepts, real-world problem-solving approaches.',
+      'Machine learning fundamentals and practical approaches to solving problems with AI.',
   },
-];
+] as const;
 
 export const educationSection = {
-  label: 'EDUCATION',
-  heading: 'Foundations, in progress.',
+  label: 'Academic timeline',
+  heading: 'Education.',
 };
 
-export const education: TimelineEntry[] = [
+export const education = [
   {
     title: 'Aurora Deemed To Be University',
     period: '2025–Present',
@@ -222,49 +160,33 @@ export const education: TimelineEntry[] = [
     coursework: 'Coursework: DBMS · OOP · Python · Applied Generative AI',
     current: true,
   },
-  {
-    title: 'Class XII Intermediate',
-    period: '2025',
-    detail: 'Score: 97.3%',
-  },
-  {
-    title: 'Class X CBSE',
-    period: '2023',
-    detail: 'Score: 88.8%',
-  },
+  { title: 'Class XII Intermediate', period: '2025', detail: 'Score: 97.3%' },
+  { title: 'Class X CBSE', period: '2023', detail: 'Score: 88.8%' },
 ];
 
 export const contact = {
-  heading: "Let's build something", // trailing period rendered separately in lime
-  subtext: 'Open to internships, collabs, and interesting problems.',
+  heading: "Let's build something",
+  subtext: 'Open to internships, collaborations and interesting problems.',
   bgWord: 'GET IN TOUCH',
   tiles: [
     {
       label: 'Email',
-      value: 'Viswaksain18@gmail.com',
-      hoverText: 'Send a message →',
-      href: 'mailto:Viswaksain18@gmail.com',
+      value: socials.email.address,
+      href: 'mailto:' + socials.email.address,
       icon: 'email',
     },
     {
       label: 'LinkedIn',
-      value: 'linkedin.com/in/viswak-sain-vuppala-726a44365',
-      hoverText: 'Connect →',
-      href: 'https://www.linkedin.com/in/viswak-sain-vuppala-726a44365/',
+      value: 'Viswak Sain Vuppala',
+      href: socials.linkedin.url,
       icon: 'linkedin',
     },
-    {
-      label: 'GitHub',
-      value: 'github.com/viswaksain-vuppala',
-      hoverText: 'See the code →',
-      href: 'https://github.com/viswaksain-vuppala',
-      icon: 'github',
-    },
-  ] as ContactTile[],
+    { label: 'GitHub', value: '@viswaksain-vuppala', href: socials.github.url, icon: 'github' },
+  ] as const,
 };
 
 export const footer = {
-  left: '© 2026 viswakbuilds · Crafted in Hyderabad',
+  left: 'viswakbuilds · Crafted in Hyderabad',
   center: 'Built with Next.js · Deployed on Vercel',
-  right: 'Back to top ↑',
+  right: 'Back to top',
 };

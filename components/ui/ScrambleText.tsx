@@ -1,68 +1,52 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { decodeDuration } from '@/lib/motion';
 
-const GLYPHS = '!<>-_\\/[]{}—=+*^?#';
-const DURATION = 600; // ms
-const STEP = 20; // ms per frame
+const glyphs = '!<>-_[]{}=+^?#';
 
-/**
- * Terminal-style decode: when the element scrolls into view, characters
- * flicker through random glyphs and resolve left-to-right over 600ms.
- * Screen readers get the plain string; reduced-motion users get it
- * rendered instantly with no scramble.
- */
-export default function ScrambleText({
-  text,
-  className,
-}: {
-  text: string;
-  className?: string;
-}) {
+export default function ScrambleText({ text }: { text: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: '-10% 0px' });
-  const reduced = useReducedMotion();
-  // SSR-safe: render the real text until the effect kicks in.
-  const [display, setDisplay] = useState(text);
-  const started = useRef(false);
-
   useEffect(() => {
-    if (!inView || reduced || started.current) return;
-    started.current = true;
-
-    const totalSteps = Math.ceil(DURATION / STEP);
-    let step = 0;
-
-    const id = window.setInterval(() => {
-      step += 1;
-      const progress = step / totalSteps;
-      const resolved = Math.floor(progress * text.length);
-
-      let out = '';
-      for (let i = 0; i < text.length; i += 1) {
-        const ch = text[i];
-        if (ch === ' ' || i < resolved) {
-          out += ch;
-        } else {
-          out += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-        }
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduced.matches || !('IntersectionObserver' in window)) return;
+    const node = ref.current!;
+    const letters = node.querySelectorAll('i');
+    let timer: number;
+    function finish() {
+      clearTimeout(timer);
+      letters.forEach((el) => el.removeAttribute('data-glyph'));
+    }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      observer.disconnect();
+      if (reduced.matches) return;
+      const start = performance.now();
+      // Decode a narrow moving band. The actual letters determine the layout.
+      function tick() {
+        const progress = (performance.now() - start) / decodeDuration;
+        if (progress >= 1) return finish();
+        const pos = Math.floor(progress * letters.length);
+        letters.forEach((el, i) => {
+          if (i >= pos && i < pos + 3) {
+            el.dataset.glyph = glyphs[Math.floor(Math.random() * glyphs.length)];
+          } else if (el.hasAttribute('data-glyph')) el.removeAttribute('data-glyph');
+        });
+        timer = window.setTimeout(tick, 48);
       }
-      setDisplay(out);
-
-      if (step >= totalSteps) {
-        window.clearInterval(id);
-        setDisplay(text);
-      }
-    }, STEP);
-
-    return () => window.clearInterval(id);
-  }, [inView, reduced, text]);
-
+      tick();
+    });
+    observer.observe(node);
+    reduced.addEventListener('change', finish);
+    return () => {
+      observer.disconnect();
+      reduced.removeEventListener('change', finish);
+      finish();
+    };
+  }, []);
   return (
-    <span ref={ref} className={className}>
-      <span className="sr-only">{text}</span>
-      <span aria-hidden="true">{display}</span>
+    <span ref={ref} aria-hidden="true" className="decode">
+      {text.split('').map((ch, i) => (ch === ' ' ? ch : <i key={i}>{ch}</i>))}
     </span>
   );
 }

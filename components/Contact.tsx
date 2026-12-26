@@ -1,73 +1,61 @@
-'use client';
-
-import { Mail } from 'lucide-react';
+import { Mail, ArrowUpRight } from 'lucide-react';
 import { FaGithub, FaLinkedin } from 'react-icons/fa';
 import { contact } from '@/lib/data';
-import ScrambleText from '@/components/ui/ScrambleText';
-import MagneticButton from '@/components/ui/MagneticButton';
+import ScrambleText from './ui/ScrambleText';
+import CopyEmail from './ui/CopyEmail';
 
-const icons = {
-  email: Mail,
-  linkedin: FaLinkedin,
-  github: FaGithub,
-} as const;
+const icons = { email: Mail, linkedin: FaLinkedin, github: FaGithub };
 
 export default function Contact() {
   return (
-    <section
-      id="contact"
-      className="relative z-10 overflow-hidden py-32 md:py-44"
-    >
-      {/* Giant faded word behind everything */}
+    <section id="contact" className="section relative overflow-hidden text-center">
       <span
-        className="pointer-events-none absolute left-1/2 top-1/2 z-0 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-syne text-[18vw] font-extrabold leading-none text-ink/5"
+        className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none whitespace-nowrap font-syne text-[15vw] font-extrabold leading-none text-ink/[.035]"
         aria-hidden="true"
       >
         {contact.bgWord}
       </span>
-
-      <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-        <h2 className="font-syne text-[clamp(48px,8vw,96px)] font-extrabold leading-[1.02] tracking-tight">
+      <div className="page-width relative">
+        <h2
+          aria-label={contact.heading + '.'}
+          className="mx-auto max-w-4xl font-syne text-[clamp(1.5rem,7.8vw,5.5rem)] font-extrabold leading-[1.08] tracking-tight"
+        >
           <ScrambleText text={contact.heading} />
-          <span className="text-accent">.</span>
+          <span aria-hidden="true" className="text-accent">
+            .
+          </span>
         </h2>
         <p className="mt-6 text-base text-muted md:text-lg">{contact.subtext}</p>
-
-        <div className="mt-14 grid gap-4 sm:grid-cols-3">
+        <div className="mx-auto mt-10 grid max-w-5xl gap-4 text-left md:grid-cols-3">
           {contact.tiles.map((tile) => {
             const Icon = icons[tile.icon];
-            const external = tile.href.startsWith('http');
             return (
-              <MagneticButton key={tile.label}>
-                <a
-                  href={tile.href}
-                  {...(external
-                    ? { target: '_blank', rel: 'noopener noreferrer' }
-                    : {})}
-                  className="group block rounded-xl border border-edge bg-surface p-6 text-left transition-colors duration-300 hover:border-accent/60"
-                >
-                  <Icon
-                    size={20}
-                    className="text-accent"
+              <a
+                key={tile.label}
+                href={tile.href}
+                className="card group"
+                {...(tile.icon !== 'email' ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+              >
+                <div className="flex items-center gap-3 font-syne text-lg font-bold">
+                  <Icon className="text-accent" size={21} aria-hidden="true" />
+                  {tile.label}
+                  <ArrowUpRight
+                    size={18}
+                    className="ml-auto text-muted group-hover:text-accent"
                     aria-hidden="true"
                   />
-                  <p className="mt-4 font-syne text-base font-bold">
-                    {tile.label}
-                  </p>
-                  {/* Value ↔ hover-text swap */}
-                  <span className="relative mt-1 block h-5 overflow-hidden text-xs">
-                    <span className="block truncate text-muted transition-transform duration-300 group-hover:-translate-y-5">
-                      {tile.value}
-                    </span>
-                    <span className="absolute inset-x-0 top-5 block text-accent transition-transform duration-300 group-hover:-translate-y-5">
-                      {tile.hoverText}
-                    </span>
-                  </span>
-                </a>
-              </MagneticButton>
+                </div>
+                <span
+                  id={tile.icon}
+                  className="mt-3 block text-sm text-muted [overflow-wrap:anywhere] group-hover:text-ink"
+                >
+                  {tile.value}
+                </span>
+              </a>
             );
           })}
         </div>
+        <CopyEmail />
       </div>
     </section>
   );

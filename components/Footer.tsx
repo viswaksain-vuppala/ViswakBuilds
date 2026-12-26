@@ -1,27 +1,20 @@
-'use client';
-
+import { ArrowUp } from 'lucide-react';
 import { footer } from '@/lib/data';
 
 export default function Footer() {
-  const backToTop = () => {
-    const reduced = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-    window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' });
-  };
-
   return (
     <footer className="relative z-10 border-t border-edge">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-6 py-8 text-center text-xs text-muted md:flex-row md:justify-between md:text-left">
-        <p>{footer.left}</p>
+      <div className="page-width flex flex-col items-center gap-3 py-6 text-center text-xs text-muted md:flex-row md:justify-between">
+        <p>
+          © {new Date().getFullYear()} {footer.left}
+        </p>
         <p>{footer.center}</p>
-        <button
-          type="button"
-          onClick={backToTop}
-          className="transition-colors hover:text-accent"
+        <a
+          href="#top"
+          className="inline-flex min-h-11 items-center gap-2 rounded-full px-3 text-ink hover:text-accent"
         >
-          {footer.right}
-        </button>
+          {footer.right} <ArrowUp size={16} aria-hidden="true" />
+        </a>
       </div>
     </footer>
   );
