@@ -1,33 +1,45 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { navLinks } from './data';
 
-/**
- * Returns the id of the section currently in the "reading band" of the
- * viewport (40% from the top, 55% from the bottom). Drives the navbar
- * active-link underline.
- */
-export function useScrollSpy(ids: string[]): string | null {
-  const [active, setActive] = useState<string | null>(null);
-
+export function useScrollSpy() {
+  const [active, setActive] = useState('');
   useEffect(() => {
-    const sections = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
-    if (sections.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) setActive(entry.target.id);
-        }
-      },
-      { rootMargin: '-40% 0px -55% 0px', threshold: 0 }
-    );
-
-    sections.forEach((s) => observer.observe(s));
-    return () => observer.disconnect();
-  }, [ids]);
-
+    const sections = navLinks.map(({ id }) => document.getElementById(id)!);
+    let offsets: number[] = [];
+    let end = Infinity;
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const y = window.scrollY;
+      const line = y + Math.max(72, window.innerHeight * 0.32);
+      let index = offsets.length - 1;
+      if (y < end - 2) {
+        while (index >= 0 && offsets[index] > line) index--;
+      }
+      setActive(sections[index]?.id ?? '');
+    }
+    function measure() {
+      offsets = sections.map((section) => section.getBoundingClientRect().top + window.scrollY);
+      end = document.documentElement.scrollHeight - window.innerHeight;
+      schedule();
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const observer = new ResizeObserver(measure);
+    observer.observe(document.body);
+    sections.forEach((section) => observer.observe(section));
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', measure);
+    return () => {
+      observer.disconnect();
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', measure);
+    };
+  }, []);
   return active;
 }

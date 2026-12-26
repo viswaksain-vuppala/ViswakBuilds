@@ -21,7 +21,6 @@ const config: Config = {
       fontFamily: {
         syne: ['var(--font-syne)', 'ui-sans-serif', 'sans-serif'],
         mono: ['var(--font-dm-mono)', 'ui-monospace', 'monospace'],
-        serif: ['var(--font-instrument)', 'ui-serif', 'serif'],
       },
       letterSpacing: {
         label: '0.15em',

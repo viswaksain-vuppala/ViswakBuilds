@@ -1,75 +1,58 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
-import { m, useMotionValue, useSpring, useReducedMotion } from 'framer-motion';
+import { useRef } from 'react';
+import { useMotionTemplate, useMotionValueEvent, useSpring } from 'framer-motion';
+import { fineMotion, magnetSpring } from '@/lib/motion';
 
-const PROXIMITY = 100; // px around the element that starts the pull
-const STRENGTH = 0.3; // fraction of pointer offset applied
-
-/**
- * Wraps any element and pulls it toward the pointer when the pointer is
- * within 100px, springing back on exit. Disabled on touch devices and
- * under prefers-reduced-motion.
- */
 export default function MagneticButton({
   children,
   className,
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const [enabled, setEnabled] = useState(false);
+  ...link
+}: React.ComponentPropsWithoutRef<'a'>) {
+  const x = useSpring(0, magnetSpring);
+  const y = useSpring(0, magnetSpring);
+  const enabled = useRef(false);
+  const visual = useRef<HTMLSpanElement>(null);
+  const transform = useMotionTemplate`translate3d(${x}px, ${y}px, 0)`;
+  useMotionValueEvent(transform, 'change', (value) => {
+    if (visual.current) visual.current.style.transform = value;
+  });
 
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const x = useSpring(rawX, { stiffness: 180, damping: 14 });
-  const y = useSpring(rawY, { stiffness: 180, damping: 14 });
+  function reset() {
+    enabled.current = false;
+    x.set(0);
+    y.set(0);
+  }
 
-  useEffect(() => {
-    const mq = window.matchMedia('(hover: hover) and (pointer: fine)');
-    const update = () => setEnabled(mq.matches && !reduced);
-    update();
-    mq.addEventListener('change', update);
-    return () => mq.removeEventListener('change', update);
-  }, [reduced]);
-
-  useEffect(() => {
-    if (!enabled) {
-      rawX.set(0);
-      rawY.set(0);
-      return;
-    }
-
-    const onMove = (e: MouseEvent) => {
-      const el = ref.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      const inZone =
-        e.clientX > rect.left - PROXIMITY &&
-        e.clientX < rect.right + PROXIMITY &&
-        e.clientY > rect.top - PROXIMITY &&
-        e.clientY < rect.bottom + PROXIMITY;
-
-      if (inZone) {
-        const cx = rect.left + rect.width / 2;
-        const cy = rect.top + rect.height / 2;
-        rawX.set((e.clientX - cx) * STRENGTH);
-        rawY.set((e.clientY - cy) * STRENGTH);
-      } else {
-        rawX.set(0);
-        rawY.set(0);
-      }
-    };
-
-    window.addEventListener('mousemove', onMove, { passive: true });
-    return () => window.removeEventListener('mousemove', onMove);
-  }, [enabled, rawX, rawY]);
+  function focus() {
+    enabled.current = false;
+    x.jump(0);
+    y.jump(0);
+    visual.current?.style.removeProperty('transform');
+  }
 
   return (
-    <m.div ref={ref} style={{ x, y }} className={className}>
-      {children}
-    </m.div>
+    <a
+      {...link}
+      className="inline-flex rounded-full"
+      onPointerEnter={(e) => {
+        enabled.current = e.pointerType === 'mouse' && matchMedia(fineMotion).matches;
+      }}
+      onPointerMove={(e) => {
+        if (!enabled.current || e.currentTarget.matches(':focus-visible')) return;
+        // The event target is the stationary anchor, so offsets remain local
+        // even after scrolling or resizing. Only its visual child moves.
+        const { offsetX, offsetY } = e.nativeEvent;
+        x.set((offsetX / e.currentTarget.clientWidth - 0.5) * 8);
+        y.set((offsetY / e.currentTarget.clientHeight - 0.5) * 4);
+      }}
+      onPointerLeave={reset}
+      onPointerCancel={reset}
+      onFocus={focus}
+    >
+      <span ref={visual} className={`pointer-events-none ${className}`}>
+        {children}
+      </span>
+    </a>
   );
 }
