@@ -88,7 +88,7 @@ a, button { transition: color var(--micro), border-color var(--hover); }
   html {
     cursor: url('/cursors/lime-arrow.png') 3 2, default;
   }
-  :is(a[href], button:enabled, summary, [role="button"]):not([aria-disabled="true"]) {
+  :is(a[href], button:enabled, summary, [role="button"], .skill):not([aria-disabled="true"]) {
     cursor: url('/cursors/lime-crosshair.png') 12 12, crosshair;
   }
   :is(input, textarea, select, [contenteditable]:not([contenteditable="false"])) {

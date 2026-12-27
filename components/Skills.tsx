@@ -75,7 +75,7 @@ export default function Skills() {
                       ) : (
                         <Logo aria-hidden="true" />
                       )}
-                      <span className="cursor-text">{tag}</span>
+                      <span>{tag}</span>
                     </li>
                   );
                 })}
