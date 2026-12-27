@@ -80,7 +80,7 @@ a, button { transition: color var(--micro), border-color var(--hover); }
 }
 .field-ready .star-field::before { display: none; }
 
-:is(h1,h2,h3,h4,p,li,blockquote,code,[data-text]) { cursor: text; }
+.decode, .typed-word { cursor: text; }
 :is(a, button, summary, [role="button"]) * { cursor: inherit; }
 
 /* Hotspots are the tip of the arrow and the center of the crosshair. */
@@ -156,7 +156,7 @@ html:has(#menu[open]) { overflow: hidden; }
   letter-spacing: -.03em;
 }
 .hero-name > span { display: block; overflow: clip; }
-.hero-name > span > span { display: block; }
+.hero-name > span > span { display: block; width: fit-content; cursor: text; }
 .portrait {
   grid-area: 2 / 2;
   width: 100%;
@@ -290,6 +290,22 @@ a:is(:hover,:focus-visible) .action.bg-accent { background-color: rgb(var(--ink)
   background: rgb(var(--bg)/.6);
   padding: .3rem .75rem;
 }
+.skill {
+  transition: border-color var(--hover), background-color var(--hover);
+}
+.skill :is(svg, img) {
+  width: 1rem;
+  height: 1rem;
+  flex: none;
+  transition: color var(--hover), filter var(--hover);
+}
+.skill img { filter: grayscale(1) brightness(1.4); }
+.tags .skill:hover {
+  border-color: color-mix(in srgb, var(--brand) 65%, transparent);
+  background-color: color-mix(in srgb, var(--brand) 10%, rgb(var(--bg)));
+}
+.skill:hover svg { color: var(--brand); }
+.skill:hover img { filter: none; }
 .card {
   min-width: 0;
   border: 1px solid rgb(var(--edge));

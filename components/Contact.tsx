@@ -25,7 +25,7 @@ export default function Contact() {
             .
           </span>
         </h2>
-        <p className="mt-6 text-base text-muted md:text-lg">{contact.subtext}</p>
+        <p className="mt-6 text-base text-muted md:text-lg"><span className="cursor-text">{contact.subtext}</span></p>
         <div className="mx-auto mt-10 grid max-w-5xl gap-4 text-left md:grid-cols-3">
           {contact.tiles.map((tile) => {
             const Icon = icons[tile.icon];

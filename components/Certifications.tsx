@@ -20,12 +20,12 @@ export default function Certifications() {
                 <span className="holo" aria-hidden="true" />
                 <p className="flex items-center gap-2 text-sm text-ink/90">
                   <Logo size={20} aria-hidden="true" className="shrink-0 text-accent" />
-                  {cert.issuer}
-                  <span className="ml-auto text-xs text-muted">{cert.year}</span>
+                  <span className="cursor-text">{cert.issuer}</span>
+                  <span className="ml-auto cursor-text text-xs text-muted">{cert.year}</span>
                 </p>
-                <h3 className="mt-6 font-syne text-xl font-bold leading-tight">{cert.title}</h3>
-                <p className="mt-3 text-xs uppercase tracking-wider text-accent">{cert.meta}</p>
-                <p className="mt-4 text-sm leading-relaxed text-muted">{cert.description}</p>
+                <h3 className="mt-6 font-syne text-xl font-bold leading-tight"><span className="cursor-text">{cert.title}</span></h3>
+                <p className="mt-3 text-xs uppercase tracking-wider text-accent"><span className="cursor-text">{cert.meta}</span></p>
+                <p className="mt-4 text-sm leading-relaxed text-muted"><span className="cursor-text">{cert.description}</span></p>
               </article>
             </Reveal>
           );

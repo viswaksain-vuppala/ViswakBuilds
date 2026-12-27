@@ -99,18 +99,18 @@ export const projects = [
     demoUrl: 'https://beamish-cocada-84459d.netlify.app/',
   },
   {
-    name: 'SpendWise',
-    subtitle: 'Personal expense tracker',
-    year: '2025',
-    tags: ['React', 'Vite', 'Context API', 'Netlify'],
+    name: 'Relay Relief',
+    subtitle: 'Flood relief simulator',
+    year: '2026',
+    tags: ['JavaScript', 'Node.js', 'Vercel'],
     description:
-      'I built SpendWise to see where everyday spending changes. The summary compares monthly totals and breaks down expenses by category.',
+      'I built Relay Relief to explore how coordinators can get supplies across Hyderabad when flooding cuts off roads.',
     detail:
-      'Demo sign-in uses React Context. Expenses stay in this browser’s local storage, separate for each demo user.',
-    demoUrl: 'https://shimmering-halva-9a0b7f.netlify.app/',
-    githubUrl: socials.github.url + '/Spendwise',
-    image: '/projects/spendwise.webp',
-    alt: 'SpendWise summary comparing two months of demo expenses by category',
+      'In the simulation, closing Musi Bridge adds six minutes to a medical delivery. Compare four dispatch strategies to see which requests still meet their deadlines.',
+    demoUrl: 'https://relay-relief-ops.vercel.app/',
+    githubUrl: socials.github.url + '/relay-relief',
+    image: '/projects/relay-relief.webp',
+    alt: 'Relay Relief simulation showing a Hyderabad delivery route and flood alerts',
   },
 ];
 
