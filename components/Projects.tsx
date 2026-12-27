@@ -62,21 +62,21 @@ export default function Projects() {
               <Preview project={project} />
               <div>
                 <p className="flex items-center gap-3 text-xs tracking-wider text-muted">
-                  <span className="text-accent">0{index + 1}</span>
+                  <span className="cursor-text text-accent">0{index + 1}</span>
                   <span className="h-px w-8 bg-edge" />
-                  {project.year}
+                  <span className="cursor-text">{project.year}</span>
                 </p>
                 <h3 className="mt-3 font-syne text-3xl font-extrabold tracking-tight lg:text-4xl">
-                  {project.name}
+                  <span className="cursor-text">{project.name}</span>
                 </h3>
-                <p className="mt-2 text-sm text-accent">{project.subtitle}</p>
+                <p className="mt-2 text-sm text-accent"><span className="cursor-text">{project.subtitle}</span></p>
                 <p className="mt-5 text-[15px] leading-relaxed text-ink/90">
-                  {project.description}
+                  <span className="cursor-text">{project.description}</span>
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-muted">{project.detail}</p>
+                <p className="mt-3 text-sm leading-relaxed text-muted"><span className="cursor-text">{project.detail}</span></p>
                 <ul className="tags">
                   {project.tags.map((tag) => (
-                    <li key={tag}>{tag}</li>
+                    <li key={tag}><span className="cursor-text">{tag}</span></li>
                   ))}
                 </ul>
                 <div className="mt-4 flex flex-wrap gap-x-6 text-sm font-medium">

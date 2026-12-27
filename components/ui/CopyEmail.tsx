@@ -38,7 +38,7 @@ export default function CopyEmail() {
         </button>
       )}
       <p role="status" className="mt-2 text-sm text-ink">
-        {feedback}
+        <span className="cursor-text">{feedback}</span>
       </p>
     </div>
   );

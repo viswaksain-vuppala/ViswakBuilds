@@ -17,7 +17,7 @@ export default function Hero() {
       />
       <div className="hero-wrap page-width relative">
         <div className="hero-grid">
-          <p className="eyebrow">{hero.label}</p>
+          <p className="eyebrow"><span className="cursor-text">{hero.label}</span></p>
           <h1 aria-label={site.name} className="hero-name font-syne font-extrabold">
             {hero.nameLines.map((line) => (
               <span key={line}>
@@ -46,7 +46,7 @@ export default function Hero() {
             <Typewriter />
             <p className="mt-3 flex items-center gap-2 text-xs text-accent sm:text-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden="true" />
-              {hero.status}
+              <span className="cursor-text">{hero.status}</span>
             </p>
           </div>
         </div>

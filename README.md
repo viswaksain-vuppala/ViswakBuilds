@@ -1,6 +1,6 @@
 # viswakbuilds
 
-[Viswak Sain Vuppala’s portfolio](https://viswak-builds.vercel.app/) showcases Munafa, Spice & Ember and SpendWise, followed by technical skills, courses and workshops, education, and contact links.
+[Viswak Sain Vuppala’s portfolio](https://viswak-builds.vercel.app/) showcases Munafa, Spice & Ember and Relay Relief, followed by technical skills, courses and workshops, education, and contact links.
 
 Built with Next.js 14 (App Router), React 18, TypeScript, Tailwind CSS, Framer Motion, Three.js and React Three Fiber. The page is statically generated. It needs no database, API keys or remote font service.
 
@@ -28,7 +28,7 @@ The build checks types and generates the home page, sitemap and robots file. The
 
 - **Content** lives in `lib/data.ts`. Keep the production URL there in sync with the canonical domain. Open Graph, Twitter cards, structured data, sitemap and robots directives use it.
 - **Design** uses local Syne and DM Mono fonts in `app/fonts.ts`, Tailwind tokens in `tailwind.config.ts`, and layout, motion and interaction rules in `app/globals.css`. The original portrait, résumé and sharing image live in `public/`.
-- **Project images** in `public/projects/` are 1500 × 1000 WebP screenshots of local builds of [Munafa](https://github.com/viswaksain-vuppala/munafa/tree/dff39ca5591cb9afc78a2189e7905ae33bcaa694) and [SpendWise](https://github.com/viswaksain-vuppala/Spendwise/tree/c1f4cc8a7004a26ba695756fdfa9bad5b3cdc310) with demo data. SpendWise uses demo sign-in and browser storage. Spice & Ember uses a typographic title card. To replace it, add a 3:2 screenshot and set the project's image and alt fields. Only link code when a public repository is confirmed.
+- **Project images** in `public/projects/` are 1500 × 1000 WebP screenshots of local builds of [Munafa](https://github.com/viswaksain-vuppala/munafa/tree/dff39ca5591cb9afc78a2189e7905ae33bcaa694) and [Relay Relief](https://github.com/viswaksain-vuppala/relay-relief/tree/d2d9eeac14b8f5410bd2b48963527f9cc806eed4) with demo data. Spice & Ember uses a typographic title card. To replace it, add a 3:2 screenshot and set the project's image and alt fields. Only link code when a public repository is confirmed.
 - **Motion** uses shared values in `lib/motion.ts` and CSS custom properties. Magnetic links keep their hit areas fixed. The terminal typewriter and heading effects reserve space for their final text.
 - **Particles** load dynamically via `components/Backdrop.tsx`. The Fiber scene uses one points draw and a seeded buffer for up to 2,000 particles. Sustained slow frames lower canvas resolution before trimming the draw range. Recovery requires a longer period of faster frames. A hidden tab or offscreen hero stops rendering. Reduced motion gets a static frame. A CSS star field covers WebGL startup, unavailability and context loss.
 
