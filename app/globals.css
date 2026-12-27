@@ -80,42 +80,21 @@ a, button { transition: color var(--micro), border-color var(--hover); }
 }
 .field-ready .star-field::before { display: none; }
 
-/* The outer nodes translate. Only the ring's pseudo-element scales. */
-.cursor-layer { display: none; }
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  .custom-pointer, .custom-pointer :is(a, button, summary, [role="button"]) { cursor: none; }
-  .custom-pointer .cursor-layer:not([hidden]) {
-    display: block;
-    position: fixed;
-    left: 0;
-    top: 0;
-    z-index: 100;
-    pointer-events: none;
-  }
-  .cursor-layer::before {
-    content: '';
-    display: block;
-    border-radius: 50%;
-    transform: translate(-50%,-50%);
-    box-shadow: 0 0 0 1px rgb(var(--bg)/.55);
-  }
-  .cursor-dot::before { width: 6px; height: 6px; background: rgb(var(--accent)); }
-  .cursor-ring::before {
-    width: 22px;
-    height: 22px;
-    border: 1px solid rgb(var(--accent)/.62);
-    transition: transform var(--micro) ease-out, background-color var(--micro), border-color var(--micro);
-    transform: translate(-50%,-50%) scale(var(--scale,1)) scale(var(--press,1));
-  }
-  .cursor-ring.interactive::before {
-    --scale: 1.45;
-    background: rgb(var(--accent)/.08);
-    border-color: rgb(var(--accent)/.9);
-  }
-  .cursor-ring.pressed::before { --press: .8; }
-}
 :is(h1,h2,h3,h4,p,li,blockquote,code,[data-text]) { cursor: text; }
-a *, button * { cursor: inherit; }
+:is(a, button, summary, [role="button"]) * { cursor: inherit; }
+
+/* Hotspots are the tip of the arrow and the center of the crosshair. */
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html {
+    cursor: url('/cursors/lime-arrow.png') 3 2, default;
+  }
+  :is(a[href], button:enabled, summary, [role="button"]):not([aria-disabled="true"]) {
+    cursor: url('/cursors/lime-crosshair.png') 12 12, crosshair;
+  }
+  :is(input, textarea, select, [contenteditable]:not([contenteditable="false"])) {
+    cursor: auto;
+  }
+}
 .nav-link {
   display: inline-block;
   padding-block: .85rem;

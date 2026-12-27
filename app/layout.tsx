@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import { syne, dmMono } from './fonts';
 import { site } from '@/lib/data';
-import CustomCursor from '@/components/ui/CustomCursor';
 import './globals.css';
 
 const socialImage = {
@@ -46,8 +45,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
 
         <div className="noise" aria-hidden="true" />
-
-        <CustomCursor />
       </body>
     </html>
   );
