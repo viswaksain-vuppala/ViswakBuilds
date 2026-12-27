@@ -77,7 +77,7 @@ export const projects = [
     name: 'Munafa',
     subtitle: 'Inventory & procurement copilot',
     year: '2026',
-    tags: ['JavaScript', 'Claude API', 'Vercel'],
+    tags: ['JavaScript', 'Claude API', 'Vercel'] as const,
     description:
       'Small grocers need to know when to restock and when to cut prices. I built Munafa at TakeOver ’26 to turn sales patterns and expiry dates into daily ordering decisions.',
     detail:
@@ -91,7 +91,7 @@ export const projects = [
     name: 'Spice & Ember',
     subtitle: 'Restaurant ordering',
     year: '2025',
-    tags: ['React', 'CSS', 'Netlify'],
+    tags: ['React', 'CSS', 'Netlify'] as const,
     description:
       'I built a mobile-friendly ordering flow for a simulated restaurant so diners can browse and order without waiting for a server.',
     detail:
@@ -102,7 +102,7 @@ export const projects = [
     name: 'Relay Relief',
     subtitle: 'Flood relief simulator',
     year: '2026',
-    tags: ['JavaScript', 'Node.js', 'Vercel'],
+    tags: ['JavaScript', 'Node.js', 'Vercel'] as const,
     description:
       'I built Relay Relief to explore how coordinators can get supplies across Hyderabad when flooding cuts off roads.',
     detail:
