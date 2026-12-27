@@ -5,6 +5,7 @@ import { projects, projectsSection } from '@/lib/data';
 import SectionHeading from './ui/SectionHeading';
 import Reveal from './ui/Reveal';
 import Tilt from './ui/Tilt';
+import TechnologyBadge from './ui/TechnologyBadge';
 
 type Project = (typeof projects)[number];
 const external = { target: '_blank', rel: 'noopener noreferrer' };
@@ -76,7 +77,7 @@ export default function Projects() {
                 <p className="mt-3 text-sm leading-relaxed text-muted"><span className="cursor-text">{project.detail}</span></p>
                 <ul className="tags">
                   {project.tags.map((tag) => (
-                    <li key={tag}><span className="cursor-text">{tag}</span></li>
+                    <TechnologyBadge key={tag} name={tag} />
                   ))}
                 </ul>
                 <div className="mt-4 flex flex-wrap gap-x-6 text-sm font-medium">
